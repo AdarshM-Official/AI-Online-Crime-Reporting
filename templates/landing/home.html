@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeReport AI - Secure AI Crime Reporting</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c6c6cf",
+                    "on-primary-container": "#7683ac",
+                    "outline": "#75777f",
+                    "background": "#f8f9fb",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#dce1ff",
+                    "on-secondary-fixed-variant": "#264191",
+                    "surface-container-highest": "#e1e2e4",
+                    "on-primary-fixed": "#0b1a3d",
+                    "surface-container": "#edeef0",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#410002",
+                    "inverse-surface": "#2e3132",
+                    "surface": "#f8f9fb",
+                    "on-surface-variant": "#45464e",
+                    "primary-container": "#0b1a3d",
+                    "primary-fixed": "#dae2ff",
+                    "inverse-on-surface": "#f0f1f3",
+                    "secondary-container": "#8fa7fe",
+                    "tertiary-fixed-dim": "#ffb4ab",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#93000b",
+                    "surface-container-low": "#f3f4f6",
+                    "secondary-fixed-dim": "#b6c4ff",
+                    "on-background": "#191c1e",
+                    "on-primary-fixed-variant": "#38466b",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d9dadc",
+                    "surface-bright": "#f8f9fb",
+                    "surface-variant": "#e1e2e4",
+                    "secondary": "#4059aa",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#b8c5f2",
+                    "on-secondary-fixed": "#00164e",
+                    "inverse-primary": "#b8c5f2",
+                    "on-surface": "#191c1e",
+                    "surface-container-high": "#e7e8ea",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "primary": "#000003",
+                    "on-tertiary-container": "#f73b36",
+                    "tertiary": "#050000",
+                    "tertiary-container": "#420002",
+                    "on-secondary-container": "#1d3989",
+                    "surface-tint": "#505d84"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "16px",
+                    "3xl": "20px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "stack-lg": "32px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "base": "4px",
+                    "container-max": "1280px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #000003 0%, #4059aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface-container-lowest/70 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center h-20 px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<img alt="SafeReport AI" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVfIB1xGSCoIZEqgs4caEBM9_qOxfsz0xOk1fstPmwS0fZGS_bfcwB1hvRsBQxMm5E6RWBXb4yZs8l7W2iIAmbLTdMXKcnBytgGzigq2bNlxJhFBcozlMEjjgGUVpH-CrbcQFjbn9OM1DyDgMdzLcbZsHXRrCTFeeFIBkoH6M5osjYWzwMh4S562gj1tv62FTs69p0ZCVBOQ2fruYEGY6R8-KSceJJU_OQ09hcdRu2EFQaXWzIY0sDPEFwawYH0pBoJtKxzqiSaMQ"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">SafeReport AI</span>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#features">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#how-it-works">How It Works</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#about">About</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden lg:block font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" onclick="window.location.href='{% url 'register' %}'"">Login</button>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-md text-label-md hover:scale-95 active:scale-90 transition-all shadow-lg shadow-primary/20">
+                    Report a Crime
+                </button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-20 pb-32">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="z-10 text-center lg:text-left">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm mb-8 animate-pulse">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                        Government-Grade Security Protocols
+                    </div>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-6 leading-tight">
+                        Report Crime <br/><span class="text-gradient">Smarter with AI</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl mx-auto lg:mx-0">
+                        Securely report incidents, receive AI-guided assistance, upload evidence, and track your complaint in real time—all from one intelligent platform.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-headline-md text-[18px] flex items-center justify-center gap-2 hover:shadow-xl transition-all group">
+                            Report a Crime
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="border-[1.5px] border-secondary text-secondary px-8 py-4 rounded-full font-headline-md text-[18px] hover:bg-secondary/5 transition-all">
+                            Learn More
+                        </button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+<div class="flex flex-col items-center lg:items-start gap-1">
+<span class="material-symbols-outlined text-secondary">psychology</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">AI Powered</span>
+</div>
+<div class="flex flex-col items-center lg:items-start gap-1">
+<span class="material-symbols-outlined text-secondary">encrypted</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Secure</span>
+</div>
+<div class="flex flex-col items-center lg:items-start gap-1">
+<span class="material-symbols-outlined text-secondary">schedule</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">24/7 Access</span>
+</div>
+<div class="flex flex-col items-center lg:items-start gap-1">
+<span class="material-symbols-outlined text-secondary">privacy_tip</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Privacy First</span>
+</div>
+</div>
+</div>
+<div class="relative flex justify-center items-center">
+<div class="absolute -z-10 w-[120%] h-[120%] bg-gradient-to-tr from-secondary/10 to-transparent blur-3xl opacity-50 rounded-full"></div>
+<img alt="AI Security Illustration" class="w-full h-auto drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN2t8DTNoeUTcF8c6rCkfbUxBTh8RQR0uXFEYHL8eNPIuPkC7WYicRkWYgDMoPWjh0HepGGYN2CD9sZSFxOb-_dt1aH0U0kgrYGmoq8gALHMvXW7bT1SzGBKDoN45o4eGxvHteQ263FI17iZ7pbhC35ISmBx7bY0ivlC7--IyvJ1n1VKe1KoVrTLp66Kkn0o2b-WtTmBTNLj9AOrTHtRRP27AdQmXFtMCJRZehXKtMxWR6q-fFsBx8yojIjRrI1Cjv4nULnc_xPwA"/>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="bg-primary-container py-20">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+<div class="space-y-2">
+<h2 class="font-headline-xl text-headline-xl text-on-primary counter" data-target="50000">0</h2>
+<p class="font-label-md text-label-md text-primary-fixed/70 uppercase">Complaints Processed</p>
+</div>
+<div class="space-y-2">
+<h2 class="font-headline-xl text-headline-xl text-on-primary counter" data-target="95">0</h2>
+<p class="font-label-md text-label-md text-primary-fixed/70 uppercase">AI Accuracy</p>
+</div>
+<div class="space-y-2">
+<h2 class="font-headline-xl text-headline-xl text-on-primary counter" data-target="24">0</h2>
+<p class="font-label-md text-label-md text-primary-fixed/70 uppercase">Live Support</p>
+</div>
+<div class="space-y-2">
+<h2 class="font-headline-xl text-headline-xl text-on-primary counter" data-target="100">0</h2>
+<p class="font-label-md text-label-md text-primary-fixed/70 uppercase">Global Locations</p>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-32 bg-surface" id="features">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-20 max-w-3xl mx-auto">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-4">Intelligent Safety Infrastructure</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Our platform combines cutting-edge AI with military-grade encryption to ensure your voice is heard securely and effectively.</p>
+</div>
+<div class="bento-grid">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all group lg:col-span-1">
+<div class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">AI Crime Assistant</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Guided interview process that ensures all critical details are captured for law enforcement.</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all group lg:col-span-1">
+<div class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">category</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Smart Classification</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automatic incident categorization based on jurisdictional legal frameworks.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all group lg:col-span-2">
+<div class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">cloud_upload</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Secure Evidence Upload</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Encrypted vault for multimedia evidence, maintaining digital chain-of-custody standards.</p>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all group lg:col-span-2">
+<div class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">track_changes</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Complaint Tracking</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time status updates and direct communication channels with investigating officers.</p>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all group lg:col-span-1">
+<div class="w-12 h-12 rounded-2xl bg-error/10 flex items-center justify-center mb-6 text-error group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">e911_emergency</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Emergency Mode</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">One-tap priority reporting for life-threatening situations.</p>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/30 shadow-sm hover:shadow-xl transition-all group lg:col-span-1">
+<div class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">visibility_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Anonymous Reports</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">True anonymity via advanced proxy routing and identity stripping.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Dashboard Preview Section -->
+<section class="py-32 bg-primary-container relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-secondary via-transparent to-transparent"></div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-16 items-center">
+<div class="lg:col-span-2 text-on-primary">
+<h2 class="font-headline-xl text-headline-xl mb-6">Your Unified Command Center</h2>
+<p class="font-body-lg text-body-lg mb-8 opacity-80">Experience total transparency. Our dashboard provides a glass-morphic interface to manage cases, view AI insights, and monitor local crime heatmaps.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">1</span>
+<span class="font-body-md text-body-md">Intuitive Sidebar Navigation for multi-report management.</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">2</span>
+<span class="font-body-md text-body-md">Interactive Crime Heatmaps powered by real-time data.</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">3</span>
+<span class="font-body-md text-body-md">AI Widget for instant drafting and summary generation.</span>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-3">
+<div class="p-4 rounded-[32px] bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl">
+<img alt="SafeReport Dashboard" class="w-full h-auto rounded-2xl shadow-inner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChmghgp_f8BB-7cAbSXlO9SrtZBd-Ux6TOn-G4rdgT-7S5fcGzmPQfpp-XrmvHGw_GOF0rxR6-j7h0YyzcdpoybYzk3u4dYPRO7RIXL9NnNINdxt3iDXIQ5rdfsIWMV5zL4v65t6gNxnqupO4fD_2oP0vQNyrjfUV_hetH3sn18jcygsxf_0ZYHbdQS-48Dh6SsaaR63GE0U0BT7CnAQM77M0RunVLFhZor6VrWxLXLaKHBLR5g5a0sT2Fgt4gU29bIMeaN7c199A"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Timeline -->
+<section class="py-32 bg-surface-container-low" id="how-it-works">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-24">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-4">Streamlined Justice Process</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">From incident to resolution in four secure steps.</p>
+</div>
+<div class="relative">
+<!-- Timeline Bar -->
+<div class="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 bg-outline-variant/30 -translate-y-1/2"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative">
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline-md text-headline-md mb-8 z-10 group-hover:scale-110 transition-all border-8 border-surface-container-low">1</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Register/Login</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-[240px]">Create a secure account with biometric or multi-factor authentication.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline-md text-headline-md mb-8 z-10 group-hover:scale-110 transition-all border-8 border-surface-container-low">2</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Describe Incident</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-[240px]">Speak or type details. Our AI understands natural language in 50+ languages.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline-md text-headline-md mb-8 z-10 group-hover:scale-110 transition-all border-8 border-surface-container-low">3</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">AI Generates Report</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-[240px]">Smart analysis structures your report to match government requirements.</p>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline-md text-headline-md mb-8 z-10 group-hover:scale-110 transition-all border-8 border-surface-container-low">4</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Submit &amp; Track</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-[240px]">Instant submission to proper authorities with real-time tracking.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-32">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-xl text-headline-xl text-center text-primary mb-16">Trusted by Citizens Everywhere</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="glass-card p-10 rounded-3xl shadow-sm border border-outline-variant/30">
+<div class="flex gap-1 text-secondary mb-6">
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+</div>
+<p class="font-body-lg text-body-lg italic text-primary mb-8">"Reporting an incident used to be so bureaucratic. SafeReport AI made it feel like I was talking to a helpful professional who actually cared."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest"></div>
+<div>
+<p class="font-label-md text-label-md text-primary">Sarah Jenkins</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Community Leader</p>
+</div>
+</div>
+</div>
+<div class="glass-card p-10 rounded-3xl shadow-sm border border-outline-variant/30">
+<div class="flex gap-1 text-secondary mb-6">
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+</div>
+<p class="font-body-lg text-body-lg italic text-primary mb-8">"The anonymous reporting feature is a game-changer. I felt safe sharing information that I otherwise would have kept to myself."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest"></div>
+<div>
+<p class="font-label-md text-label-md text-primary">Marcus Thorne</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Verified Reporter</p>
+</div>
+</div>
+</div>
+<div class="glass-card p-10 rounded-3xl shadow-sm border border-outline-variant/30">
+<div class="flex gap-1 text-secondary mb-6">
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+<span class="material-symbols-outlined fill">star</span>
+</div>
+<p class="font-body-lg text-body-lg italic text-primary mb-8">"As a legal professional, I'm impressed by the evidentiary standards this AI maintains. It's built for the real legal system."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest"></div>
+<div>
+<p class="font-label-md text-label-md text-primary">David Chen</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Lawyer</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-32 bg-surface-container-lowest">
+<div class="max-w-3xl mx-auto px-gutter">
+<h2 class="font-headline-xl text-headline-xl text-center text-primary mb-12">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<details class="group bg-surface rounded-2xl border border-outline-variant/30 overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer hover:bg-surface-container transition-colors list-none">
+<span class="font-headline-md text-[18px] text-primary">Is my data shared with anyone besides law enforcement?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                            No. Your data is encrypted end-to-end and is only accessible by authorized law enforcement agencies as part of your official report submission.
+                        </div>
+</details>
+<details class="group bg-surface rounded-2xl border border-outline-variant/30 overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer hover:bg-surface-container transition-colors list-none">
+<span class="font-headline-md text-[18px] text-primary">How accurate is the AI in classifying crimes?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                            Our AI boasts a 95% accuracy rate, trained on vast legal datasets and reviewed by legal experts to ensure precise classification.
+                        </div>
+</details>
+<details class="group bg-surface rounded-2xl border border-outline-variant/30 overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer hover:bg-surface-container transition-colors list-none">
+<span class="font-headline-md text-[18px] text-primary">Can I report anonymously?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                            Yes. We offer a specialized 'Anonymous Mode' that scrubs all PII (Personally Identifiable Information) before the report enters the system.
+                        </div>
+</details>
+<details class="group bg-surface rounded-2xl border border-outline-variant/30 overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer hover:bg-surface-container transition-colors list-none">
+<span class="font-headline-md text-[18px] text-primary">What languages are supported?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                            We currently support over 50 global languages with real-time translation capabilities for multi-lingual communities.
+                        </div>
+</details>
+<details class="group bg-surface rounded-2xl border border-outline-variant/30 overflow-hidden">
+<summary class="flex justify-between items-center p-6 cursor-pointer hover:bg-surface-container transition-colors list-none">
+<span class="font-headline-md text-[18px] text-primary">How long does it take for a report to reach police?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant font-body-md">
+                            Submission is instantaneous. However, response times depend on the dispatch priority and current workload of your local law enforcement agency.
+                        </div>
+</details>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="bg-primary rounded-[40px] p-12 md:p-20 text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary blur-[120px] opacity-20"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-error blur-[120px] opacity-10"></div>
+<h2 class="font-headline-xl text-headline-xl text-on-primary mb-6 relative z-10">Help Build a Safer Community</h2>
+<p class="font-body-lg text-body-lg text-on-primary/80 mb-10 max-w-2xl mx-auto relative z-10">Join thousands of citizens using technology to make the world more secure. Start your secure report now.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+<button class="bg-white text-primary px-10 py-5 rounded-full font-headline-md text-[20px] hover:scale-105 active:scale-95 transition-all">Report a Crime Now</button>
+<button class="border-[1.5px] border-white/30 text-white px-10 py-5 rounded-full font-headline-md text-[20px] hover:bg-white/10 transition-all">Contact Partnerships</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-container border-t border-outline">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-gutter max-w-container-max mx-auto py-stack-lg">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 mb-6">
+<img alt="SafeReport Logo" class="h-8 brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVfIB1xGSCoIZEqgs4caEBM9_qOxfsz0xOk1fstPmwS0fZGS_bfcwB1hvRsBQxMm5E6RWBXb4yZs8l7W2iIAmbLTdMXKcnBytgGzigq2bNlxJhFBcozlMEjjgGUVpH-CrbcQFjbn9OM1DyDgMdzLcbZsHXRrCTFeeFIBkoH6M5osjYWzwMh4S562gj1tv62FTs69p0ZCVBOQ2fruYEGY6R8-KSceJJU_OQ09hcdRu2EFQaXWzIY0sDPEFwawYH0pBoJtKxzqiSaMQ"/>
+<span class="font-headline-md text-headline-md font-bold text-on-primary">SafeReport AI</span>
+</div>
+<p class="text-on-primary-container/80 font-body-sm text-body-sm">Secure Government-Grade Infrastructure for the modern era.</p>
+</div>
+<div class="space-y-4">
+<h4 class="text-white font-label-md text-label-md uppercase tracking-wider">Resources</h4>
+<nav class="flex flex-col gap-2">
+<a class="text-on-primary-container/80 hover:text-white transition-colors font-body-sm text-body-sm" href="#">Emergency Protocol</a>
+<a class="text-on-primary-container/80 hover:text-white transition-colors font-body-sm text-body-sm" href="#">Help Center</a>
+<a class="text-on-primary-container/80 hover:text-white transition-colors font-body-sm text-body-sm" href="#">Contact Support</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h4 class="text-white font-label-md text-label-md uppercase tracking-wider">Legal</h4>
+<nav class="flex flex-col gap-2">
+<a class="text-on-primary-container/80 hover:text-white transition-colors font-body-sm text-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-primary-container/80 hover:text-white transition-colors font-body-sm text-body-sm" href="#">Terms of Service</a>
+<a class="text-on-primary-container/80 hover:text-white transition-colors font-body-sm text-body-sm" href="#">Security Standards</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h4 class="text-white font-label-md text-label-md uppercase tracking-wider">Stay Informed</h4>
+<div class="flex gap-2">
+<input class="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-on-primary font-body-sm w-full focus:outline-none focus:border-secondary" placeholder="Email" type="email"/>
+<button class="bg-secondary text-white px-4 py-2 rounded-lg">Join</button>
+</div>
+<p class="text-on-primary-container/60 font-label-sm text-label-sm">Updates on community safety features.</p>
+</div>
+</div>
+<div class="border-t border-white/10 py-8 px-gutter max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-on-primary-container/60 font-label-sm text-label-sm">© 2024 SafeReport AI. Secure Government-Grade Infrastructure.</p>
+<div class="flex gap-6">
+<a class="text-on-primary-container/60 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">public</span></a>
+<a class="text-on-primary-container/60 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">policy</span></a>
+<a class="text-on-primary-container/60 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">verified</span></a>
+</div>
+</div>
+</footer>
+<script>
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 100;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 20);
+                } else {
+                    counter.innerText = target + (target === 95 ? '%' : target === 50000 ? '+' : target === 100 ? '+' : '');
+                }
+            });
+        };
+
+        // Trigger counter animation when in view
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => observer.observe(counter));
+
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+    </script>
+</body></html>

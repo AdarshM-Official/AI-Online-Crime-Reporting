@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SafeReport AI - Secure Authentication</title>
+    <meta name="description" content="Login or Register to SafeReport AI — Government-grade secure crime reporting platform." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'on-primary': '#ffffff',
+              'outline-variant': '#c6c6cf',
+              'on-primary-fixed': '#0b1a3d',
+              outline: '#75777f',
+              'surface-bright': '#f8f9fb',
+              'primary-fixed': '#dae2ff',
+              'primary-fixed-dim': '#b8c5f2',
+              'inverse-on-surface': '#f0f1f3',
+              'surface-container-lowest': '#ffffff',
+              'on-tertiary-container': '#f73b36',
+              'on-surface-variant': '#45464e',
+              'tertiary-fixed': '#ffdad6',
+              'on-surface': '#191c1e',
+              primary: '#000003',
+              'surface-tint': '#505d84',
+              'surface-container-low': '#f3f4f6',
+              'on-secondary': '#ffffff',
+              secondary: '#4059aa',
+              'surface-container-high': '#e7e8ea',
+              'on-error-container': '#93000a',
+              'secondary-fixed-dim': '#b6c4ff',
+              surface: '#f8f9fb',
+              'on-tertiary': '#ffffff',
+              'on-secondary-fixed-variant': '#264191',
+              'inverse-primary': '#b8c5f2',
+              'surface-container-highest': '#e1e2e4',
+              'primary-container': '#0b1a3d',
+              'tertiary-fixed-dim': '#ffb4ab',
+              'inverse-surface': '#2e3132',
+              'on-tertiary-fixed': '#410002',
+              'tertiary-container': '#420002',
+              background: '#f8f9fb',
+              'on-tertiary-fixed-variant': '#93000b',
+              tertiary: '#050000',
+              'error-container': '#ffdad6',
+              'secondary-container': '#8fa7fe',
+              'on-error': '#ffffff',
+              'surface-dim': '#d9dadc',
+              'secondary-fixed': '#dce1ff',
+              'surface-variant': '#e1e2e4',
+              'on-primary-fixed-variant': '#38466b',
+              'on-primary-container': '#7683ac',
+              error: '#ba1a1a',
+              'on-secondary-fixed': '#00164e',
+              'on-background': '#191c1e',
+              'on-secondary-container': '#1d3989',
+              'surface-container': '#edeef0'
+            },
+            borderRadius: {
+              DEFAULT: '0.25rem',
+              lg: '0.5rem',
+              xl: '0.75rem',
+              full: '9999px',
+              md: '8px'
+            },
+            spacing: {
+              'stack-sm': '8px',
+              'stack-md': '16px',
+              base: '4px',
+              'margin-mobile': '16px',
+              'stack-lg': '32px',
+              'margin-desktop': '48px',
+              gutter: '24px',
+              'container-max': '1280px'
+            },
+            fontFamily: {
+              'body-lg': ['Inter'],
+              'label-md': ['Inter'],
+              'label-sm': ['Inter'],
+              'headline-md': ['Manrope'],
+              'headline-lg': ['Manrope'],
+              'headline-xl': ['Manrope'],
+              'body-md': ['Inter'],
+              'headline-lg-mobile': ['Manrope'],
+              'body-sm': ['Inter']
+            },
+            fontSize: {
+              'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+              'label-md': ['14px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '600' }],
+              'label-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+              'headline-md': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+              'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.01em', fontWeight: '700' }],
+              'headline-xl': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+              'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+              'headline-lg-mobile': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+              'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }]
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .grid-pattern {
+        background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+        background-size: 30px 30px;
+        animation: gridMove 20s linear infinite;
+      }
+      @keyframes gridMove {
+        from { background-position: 0 0; }
+        to { background-position: 60px 60px; }
+      }
+      .form-content-container { transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out; }
+      .form-hidden { display: none; opacity: 0; transform: translateY(10px); }
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+      .widget-glow { box-shadow: 0 0 20px rgba(143, 167, 254, 0.2); }
+      .toast { animation: slideIn 0.4s ease; }
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+  </head>
+  <body class="bg-surface min-h-screen font-body-md text-on-surface overflow-hidden">
+
+    <!-- Django Messages / Toasts -->
+    {% if messages %}
+    <div class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full">
+      {% for message in messages %}
+        <div class="toast flex items-start gap-3 px-4 py-3 rounded-xl shadow-xl border
+          {% if message.tags == 'success' %}bg-green-50 border-green-200 text-green-800
+          {% elif message.tags == 'error' %}bg-red-50 border-red-200 text-red-800
+          {% elif message.tags == 'warning' %}bg-yellow-50 border-yellow-200 text-yellow-800
+          {% else %}bg-blue-50 border-blue-200 text-blue-800{% endif %}">
+          <span class="material-symbols-outlined text-[20px] mt-0.5 flex-shrink-0">
+            {% if message.tags == 'success' %}check_circle
+            {% elif message.tags == 'error' %}error
+            {% elif message.tags == 'warning' %}warning
+            {% else %}info{% endif %}
+          </span>
+          <span class="text-sm font-medium">{{ message }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="flex flex-col md:flex-row h-screen w-full">
+
+      <!-- Left Side: Visual Hero -->
+      <div class="hidden md:flex md:w-1/2 lg:w-[60%] bg-[#0b1a3d] relative overflow-hidden flex-col justify-between p-12 text-white">
+        <div class="absolute inset-0 grid-pattern opacity-40"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-primary-container/40"></div>
+
+        <!-- Top Logo -->
+        <div class="relative z-10 flex items-center gap-3">
+          <span class="material-symbols-outlined text-4xl text-secondary-container">shield</span>
+          <span class="font-headline-md text-2xl font-bold">SafeReport AI</span>
+        </div>
+
+        <!-- Center Messaging -->
+        <div class="relative z-10 max-w-xl">
+          <h1 class="font-headline-xl text-5xl lg:text-7xl mb-6 leading-[1.1]">Securing the Future of Public Safety.</h1>
+          <p class="text-xl text-primary-fixed-dim/80 font-body-lg">The next generation of incident management powered by government-grade artificial intelligence.</p>
+        </div>
+
+        <!-- Bottom Widget -->
+        <div class="relative z-10">
+          <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 max-w-sm widget-glow">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-2">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <span class="text-sm font-label-md uppercase tracking-wider text-green-400">System Secure</span>
+              </div>
+              <span class="text-xs text-white/40 font-label-sm">Command Center v4.2</span>
+            </div>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-white/60">Encryption Strength</span>
+                <span class="font-mono text-primary-fixed">AES-256 GCM</span>
+              </div>
+              <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-secondary-container w-[92%]"></div>
+              </div>
+              <div class="flex justify-between items-center text-sm pt-2">
+                <span class="text-white/60">Active Nodes</span>
+                <span class="font-mono text-primary-fixed">1,204 Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Authentication -->
+      <main class="w-full md:w-1/2 lg:w-[40%] bg-white flex flex-col items-center p-8 md:p-12 lg:p-20 relative overflow-y-auto">
+
+        <!-- Mobile Logo -->
+        <div class="md:hidden mb-10 flex items-center gap-2">
+          <span class="material-symbols-outlined text-3xl text-secondary">shield</span>
+          <span class="font-headline-md font-bold text-on-primary-fixed">SafeReport AI</span>
+        </div>
+
+        <div class="w-full max-w-md">
+
+          <!-- Navigation Toggles -->
+          <div class="flex gap-8 mb-10 border-b border-outline-variant">
+            <button
+              id="loginToggle"
+              onclick="switchAuth('login')"
+              class="pb-4 font-headline-md text-xl relative transition-all {% if active_tab != 'register' %}text-primary font-bold{% else %}text-on-surface-variant hover:text-primary{% endif %}">
+              Login
+              <div id="loginIndicator" class="absolute bottom-0 left-0 h-[3px] bg-secondary transition-all" style="width: {% if active_tab != 'register' %}100%{% else %}0%{% endif %}"></div>
+            </button>
+            <button
+              id="registerToggle"
+              onclick="switchAuth('register')"
+              class="pb-4 font-headline-md text-xl relative transition-all {% if active_tab == 'register' %}text-primary font-bold{% else %}text-on-surface-variant hover:text-primary{% endif %}">
+              Register
+              <div id="registerIndicator" class="absolute bottom-0 left-0 h-[3px] bg-secondary transition-all" style="width: {% if active_tab == 'register' %}100%{% else %}0%{% endif %}"></div>
+            </button>
+          </div>
+
+          <!-- ===== LOGIN SECTION ===== -->
+          <div class="form-content-container {% if active_tab == 'register' %}form-hidden{% endif %}" id="loginSection">
+            <div class="mb-8">
+              <h2 class="font-headline-lg text-primary mb-2">Secure Login</h2>
+              <p class="text-on-surface-variant font-body-sm">Access your fortified reporting dashboard.</p>
+            </div>
+
+            <form class="space-y-5" action="{% url 'login' %}" method="POST" id="loginForm">
+              {% csrf_token %}
+
+              {% if active_tab != 'register' and login_form.non_field_errors %}
+                <div class="p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg">
+                  {{ login_form.non_field_errors.0 }}
+                </div>
+              {% endif %}
+
+              <!-- Username -->
+              <div class="space-y-2">
+                <label class="block font-label-md text-on-surface-variant" for="l-username">Username</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">person</span>
+                  {% if login_form %}{{ login_form.username }}{% else %}
+                  <input class="w-full h-12 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-md focus:border-secondary focus:ring-0 transition-all font-body-md" id="l-username" name="username" placeholder="Enter your username" type="text" />
+                  {% endif %}
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <label class="block font-label-md text-on-surface-variant" for="l-password">Password</label>
+                  <a class="text-secondary text-sm font-label-md hover:underline" href="#">Forgot Password?</a>
+                </div>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">lock</span>
+                  {% if login_form %}{{ login_form.password }}{% else %}
+                  <input class="w-full h-12 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-md focus:border-secondary focus:ring-0 transition-all font-body-md" id="l-password" name="password" placeholder="••••••••" type="password" />
+                  {% endif %}
+                </div>
+              </div>
+
+              <button class="w-full h-12 bg-primary-container text-on-primary font-label-md rounded-md hover:opacity-90 active:scale-[0.98] transition-all shadow-lg" type="submit">
+                Login to Account
+              </button>
+            </form>
+          </div>
+
+          <!-- ===== REGISTER SECTION ===== -->
+          <div class="form-content-container {% if active_tab != 'register' %}form-hidden{% endif %}" id="registerSection">
+            <div class="mb-6">
+              <h2 class="font-headline-lg text-primary mb-2">Create Profile</h2>
+              <p class="text-on-surface-variant font-body-sm">Join the network for rapid emergency response.</p>
+            </div>
+
+            <form class="space-y-4" action="{% url 'register' %}" method="POST" id="registerForm">
+              {% csrf_token %}
+
+              {% if active_tab == 'register' and form.non_field_errors %}
+                <div class="p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg">
+                  {{ form.non_field_errors.0 }}
+                </div>
+              {% endif %}
+
+              <!-- First & Last Name -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1.5">
+                  <label class="block font-label-md text-on-surface-variant" for="r-first-name">First Name</label>
+                  <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">badge</span>
+                    {{ form.first_name }}
+                  </div>
+                  {% if form.first_name.errors %}<p class="text-xs text-red-500">{{ form.first_name.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block font-label-md text-on-surface-variant" for="r-last-name">Last Name</label>
+                  {{ form.last_name }}
+                  {% if form.last_name.errors %}<p class="text-xs text-red-500">{{ form.last_name.errors.0 }}</p>{% endif %}
+                </div>
+              </div>
+
+              <!-- Username -->
+              <div class="space-y-1.5">
+                <label class="block font-label-md text-on-surface-variant" for="r-username">Username</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">alternate_email</span>
+                  {{ form.username }}
+                </div>
+                {% if form.username.errors %}<p class="text-xs text-red-500">{{ form.username.errors.0 }}</p>{% endif %}
+              </div>
+
+              <!-- Email -->
+              <div class="space-y-1.5">
+                <label class="block font-label-md text-on-surface-variant" for="r-email">Email Address</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">mail</span>
+                  {{ form.email }}
+                </div>
+                {% if form.email.errors %}<p class="text-xs text-red-500">{{ form.email.errors.0 }}</p>{% endif %}
+              </div>
+
+              <!-- Phone -->
+              <div class="space-y-1.5">
+                <label class="block font-label-md text-on-surface-variant" for="r-phone">Phone Number <span class="text-outline">(optional)</span></label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">phone</span>
+                  {{ form.phone_number }}
+                </div>
+              </div>
+
+              <!-- Passwords -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1.5">
+                  <label class="block font-label-md text-on-surface-variant" for="r-password1">Password</label>
+                  {{ form.password1 }}
+                  {% if form.password1.errors %}<p class="text-xs text-red-500">{{ form.password1.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block font-label-md text-on-surface-variant" for="r-password2">Confirm</label>
+                  {{ form.password2 }}
+                  {% if form.password2.errors %}<p class="text-xs text-red-500">{{ form.password2.errors.0 }}</p>{% endif %}
+                </div>
+              </div>
+
+              <!-- Terms -->
+              <div class="flex items-start gap-2 py-1">
+                <input class="mt-1 w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary/20" id="r-terms" name="terms" type="checkbox" required />
+                <label class="text-xs text-on-surface-variant leading-relaxed" for="r-terms">
+                  I agree to the <a class="text-secondary font-bold hover:underline" href="#">Terms of Service</a> and acknowledge the <a class="text-secondary font-bold hover:underline" href="#">Privacy Policy</a>.
+                </label>
+              </div>
+
+              <button class="w-full h-12 bg-primary-container text-on-primary font-label-md rounded-md hover:opacity-90 active:scale-[0.98] transition-all shadow-lg" type="submit">
+                Initialize Secure Account
+              </button>
+            </form>
+          </div>
+
+          <!-- Security Badges Footer -->
+          <div class="mt-10 pt-6 border-t border-outline-variant/30">
+            <div class="flex flex-wrap justify-between gap-3 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+              <div class="flex items-center gap-1.5 font-label-sm text-[11px] text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px]">verified_user</span>SOC 2 TYPE II
+              </div>
+              <div class="flex items-center gap-1.5 font-label-sm text-[11px] text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px]">gpp_good</span>HIPAA READY
+              </div>
+              <div class="flex items-center gap-1.5 font-label-sm text-[11px] text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px]">shield_with_heart</span>NIST 800-171
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-center gap-2 text-[10px] text-outline tracking-widest font-bold uppercase">
+              <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+              End-to-End Encryption Active
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Auto-dismiss toasts after 5s
+      setTimeout(() => {
+        document.querySelectorAll('.toast').forEach(t => t.style.opacity = '0');
+      }, 5000);
+
+      function switchAuth(type) {
+        const loginSection = document.getElementById('loginSection');
+        const registerSection = document.getElementById('registerSection');
+        const loginToggle = document.getElementById('loginToggle');
+        const registerToggle = document.getElementById('registerToggle');
+        const loginIndicator = document.getElementById('loginIndicator');
+        const registerIndicator = document.getElementById('registerIndicator');
+
+        if (type === 'login') {
+          loginSection.classList.remove('form-hidden');
+          registerSection.classList.add('form-hidden');
+          loginToggle.classList.add('text-primary', 'font-bold');
+          loginToggle.classList.remove('text-on-surface-variant');
+          registerToggle.classList.remove('text-primary', 'font-bold');
+          registerToggle.classList.add('text-on-surface-variant');
+          loginIndicator.style.width = '100%';
+          registerIndicator.style.width = '0%';
+        } else {
+          loginSection.classList.add('form-hidden');
+          registerSection.classList.remove('form-hidden');
+          registerToggle.classList.add('text-primary', 'font-bold');
+          registerToggle.classList.remove('text-on-surface-variant');
+          loginToggle.classList.remove('text-primary', 'font-bold');
+          loginToggle.classList.add('text-on-surface-variant');
+          loginIndicator.style.width = '0%';
+          registerIndicator.style.width = '100%';
+        }
+      }
+    </script>
+  </body>
+</html>

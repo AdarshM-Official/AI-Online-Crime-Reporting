@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SafeReport AI</title>
+  <meta name="description" content="Your SafeReport AI dashboard — manage reports, track cases, and monitor activity." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Manrope', 'sans-serif'] },
+          colors: {
+            brand: { 50:'#eef2ff', 100:'#e0e7ff', 200:'#c7d2fe', 500:'#6366f1', 600:'#4f46e5', 700:'#4338ca', 900:'#1e1b4b' },
+            surface: { DEFAULT:'#0f1117', card:'#1a1d27', border:'#2a2d3e', muted:'#6b7280' },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .fill-icon { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .glass { background: rgba(255,255,255,0.04); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); }
+    .stat-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(99,102,241,0.15); }
+    .sidebar-link { transition: all 0.15s ease; }
+    .sidebar-link:hover, .sidebar-link.active { background: rgba(99,102,241,0.12); color: #a5b4fc; }
+    .progress-bar { transition: width 1s ease; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up { animation: fadeUp 0.5s ease forwards; }
+    .delay-1 { animation-delay: 0.1s; opacity:0; }
+    .delay-2 { animation-delay: 0.2s; opacity:0; }
+    .delay-3 { animation-delay: 0.3s; opacity:0; }
+    .delay-4 { animation-delay: 0.4s; opacity:0; }
+  </style>
+</head>
+<body class="bg-surface text-white font-sans min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="hidden lg:flex flex-col w-64 bg-surface-card border-r border-surface-border fixed h-full z-40">
+    <!-- Logo -->
+    <div class="px-6 py-6 border-b border-surface-border">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center">
+          <span class="material-symbols-outlined text-white text-[20px]">shield</span>
+        </div>
+        <span class="font-display font-bold text-lg text-white">SafeReport AI</span>
+      </div>
+    </div>
+
+    <!-- Nav Links -->
+    <nav class="flex-1 px-3 py-6 space-y-1">
+      <a href="{% url 'dashboard' %}" class="sidebar-link active flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-200">
+        <span class="material-symbols-outlined text-[20px]">grid_view</span>Dashboard
+      </a>
+      <a href="{% url 'profile' %}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400">
+        <span class="material-symbols-outlined text-[20px]">person</span>My Profile
+      </a>
+      <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400">
+        <span class="material-symbols-outlined text-[20px]">description</span>My Reports
+      </a>
+      <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400">
+        <span class="material-symbols-outlined text-[20px]">track_changes</span>Track Cases
+      </a>
+      <a href="#" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400">
+        <span class="material-symbols-outlined text-[20px]">map</span>Crime Map
+      </a>
+      <div class="pt-4 pb-2">
+        <p class="text-[10px] uppercase tracking-widest text-surface-muted px-3 font-semibold">Account</p>
+      </div>
+      <a href="{% url 'profile_edit' %}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400">
+        <span class="material-symbols-outlined text-[20px]">settings</span>Settings
+      </a>
+      <a href="{% url 'logout' %}" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-400 hover:bg-red-500/10 hover:text-red-300">
+        <span class="material-symbols-outlined text-[20px]">logout</span>Logout
+      </a>
+    </nav>
+
+    <!-- User mini card -->
+    <div class="px-3 py-4 border-t border-surface-border">
+      <div class="flex items-center gap-3 px-3 py-2">
+        <div class="w-9 h-9 rounded-full bg-brand-600 flex items-center justify-center text-sm font-bold flex-shrink-0">
+          {% if profile.profile_picture %}
+            <img src="{{ profile.profile_picture.url }}" class="w-9 h-9 rounded-full object-cover" alt="avatar" />
+          {% else %}
+            {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+          {% endif %}
+        </div>
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-white truncate">{{ user.get_full_name|default:user.username }}</p>
+          <p class="text-xs text-surface-muted capitalize">{{ profile.get_role_display }}</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 lg:ml-64 min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-surface-border px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="font-display font-bold text-xl text-white">Dashboard</h1>
+          <p class="text-sm text-surface-muted">Welcome back, {{ user.first_name|default:user.username }} 👋</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <!-- Notification Bell -->
+          <button class="relative w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 transition-all" id="notif-btn">
+            <span class="material-symbols-outlined text-gray-400 text-[20px]">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+          <!-- Profile Avatar -->
+          <a href="{% url 'profile' %}" class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-sm font-bold hover:bg-brand-500 transition-all">
+            {% if profile.profile_picture %}
+              <img src="{{ profile.profile_picture.url }}" class="w-10 h-10 rounded-xl object-cover" alt="avatar" />
+            {% else %}
+              {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+            {% endif %}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="px-6 py-8 max-w-6xl mx-auto space-y-8">
+
+      <!-- Django Messages -->
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flex items-center gap-3 px-5 py-3 rounded-2xl border
+            {% if message.tags == 'success' %}bg-green-500/10 border-green-500/30 text-green-400
+            {% elif message.tags == 'error' %}bg-red-500/10 border-red-500/30 text-red-400
+            {% else %}bg-brand-500/10 border-brand-500/30 text-brand-300{% endif %}">
+            <span class="material-symbols-outlined text-[20px]">
+              {% if message.tags == 'success' %}check_circle{% elif message.tags == 'error' %}error{% else %}info{% endif %}
+            </span>
+            <span class="text-sm font-medium">{{ message }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- Welcome Banner -->
+      <div class="fade-up relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand-900 via-brand-700 to-indigo-800 p-8">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <div class="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-200 mb-3">
+              <span class="material-symbols-outlined text-[14px]">verified_user</span>
+              {{ profile.get_role_display }}
+              {% if profile.is_verified %}<span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span>{% endif %}
+            </div>
+            <h2 class="font-display font-bold text-3xl text-white mb-2">Good evening, {{ user.first_name|default:user.username }}!</h2>
+            <p class="text-brand-200 text-sm">You have access to SafeReport AI's secure crime reporting infrastructure.</p>
+          </div>
+          <a href="#" class="flex-shrink-0 flex items-center gap-2 bg-white text-brand-700 px-6 py-3 rounded-2xl font-semibold text-sm hover:bg-brand-50 transition-all shadow-lg shadow-black/20">
+            <span class="material-symbols-outlined text-[18px]">add_circle</span>
+            Report a Crime
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="stat-card fade-up delay-1 glass rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center">
+              <span class="material-symbols-outlined text-blue-400 text-[20px]">description</span>
+            </div>
+            <span class="text-xs font-semibold text-blue-400 bg-blue-500/10 px-2 py-1 rounded-full">Total</span>
+          </div>
+          <p class="text-3xl font-display font-bold text-white">0</p>
+          <p class="text-xs text-surface-muted mt-1 font-medium">Reports Filed</p>
+        </div>
+
+        <div class="stat-card fade-up delay-2 glass rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-xl bg-yellow-500/15 flex items-center justify-center">
+              <span class="material-symbols-outlined text-yellow-400 text-[20px]">pending</span>
+            </div>
+            <span class="text-xs font-semibold text-yellow-400 bg-yellow-500/10 px-2 py-1 rounded-full">Active</span>
+          </div>
+          <p class="text-3xl font-display font-bold text-white">0</p>
+          <p class="text-xs text-surface-muted mt-1 font-medium">Pending Review</p>
+        </div>
+
+        <div class="stat-card fade-up delay-3 glass rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-xl bg-green-500/15 flex items-center justify-center">
+              <span class="material-symbols-outlined text-green-400 text-[20px]">task_alt</span>
+            </div>
+            <span class="text-xs font-semibold text-green-400 bg-green-500/10 px-2 py-1 rounded-full">Done</span>
+          </div>
+          <p class="text-3xl font-display font-bold text-white">0</p>
+          <p class="text-xs text-surface-muted mt-1 font-medium">Resolved</p>
+        </div>
+
+        <div class="stat-card fade-up delay-4 glass rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-10 h-10 rounded-xl bg-brand-500/15 flex items-center justify-center">
+              <span class="material-symbols-outlined text-brand-400 text-[20px]">person</span>
+            </div>
+            <span class="text-xs font-semibold text-brand-400 bg-brand-500/10 px-2 py-1 rounded-full">Profile</span>
+          </div>
+          <p class="text-3xl font-display font-bold text-white">{{ profile.profile_completion }}%</p>
+          <p class="text-xs text-surface-muted mt-1 font-medium">Complete</p>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Profile Card -->
+        <div class="fade-up glass rounded-3xl p-6 lg:col-span-1">
+          <h3 class="font-display font-semibold text-white mb-5 flex items-center gap-2">
+            <span class="material-symbols-outlined text-brand-400 text-[20px]">account_circle</span>
+            Your Profile
+          </h3>
+          <div class="flex flex-col items-center text-center mb-6">
+            <div class="w-20 h-20 rounded-2xl bg-brand-600 flex items-center justify-center text-2xl font-display font-bold text-white mb-3 shadow-lg shadow-brand-600/30 overflow-hidden">
+              {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" class="w-full h-full object-cover" alt="Profile" />
+              {% else %}
+                {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+              {% endif %}
+            </div>
+            <p class="font-semibold text-white text-lg">{{ user.get_full_name|default:user.username }}</p>
+            <p class="text-surface-muted text-sm">{{ user.email }}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="px-2.5 py-1 bg-brand-500/15 text-brand-300 rounded-full text-xs font-semibold capitalize">
+                {{ profile.get_role_display }}
+              </span>
+              {% if profile.is_verified %}
+              <span class="px-2.5 py-1 bg-green-500/15 text-green-400 rounded-full text-xs font-semibold flex items-center gap-1">
+                <span class="material-symbols-outlined text-[12px] fill-icon">verified</span>Verified
+              </span>
+              {% else %}
+              <span class="px-2.5 py-1 bg-yellow-500/15 text-yellow-400 rounded-full text-xs font-semibold">Unverified</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Profile Completion -->
+          <div class="mb-5">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-medium text-surface-muted">Profile Completion</span>
+              <span class="text-xs font-bold text-brand-300">{{ profile.profile_completion }}%</span>
+            </div>
+            <div class="h-2 bg-surface-border rounded-full overflow-hidden">
+              <div class="progress-bar h-full bg-gradient-to-r from-brand-500 to-indigo-400 rounded-full" style="width: {{ profile.profile_completion }}%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <a href="{% url 'profile_edit' %}" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition-all">
+              <span class="material-symbols-outlined text-[16px]">edit</span>Edit Profile
+            </a>
+            <a href="{% url 'change_password' %}" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-surface-border hover:bg-white/5 text-gray-300 text-sm font-semibold transition-all">
+              <span class="material-symbols-outlined text-[16px]">lock</span>Change Password
+            </a>
+          </div>
+        </div>
+
+        <!-- Recent Activity & Quick Actions -->
+        <div class="lg:col-span-2 flex flex-col gap-6">
+
+          <!-- Quick Actions -->
+          <div class="fade-up glass rounded-3xl p-6">
+            <h3 class="font-display font-semibold text-white mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-brand-400 text-[20px]">bolt</span>
+              Quick Actions
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <button class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-gradient-to-br from-red-500/10 to-red-600/5 border border-red-500/20 hover:border-red-400/40 transition-all group" id="report-crime-btn">
+                <span class="material-symbols-outlined text-red-400 text-[28px] group-hover:scale-110 transition-transform">report</span>
+                <span class="text-xs font-semibold text-gray-300 text-center">Report Crime</span>
+              </button>
+              <button class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-gradient-to-br from-blue-500/10 to-blue-600/5 border border-blue-500/20 hover:border-blue-400/40 transition-all group" id="track-case-btn">
+                <span class="material-symbols-outlined text-blue-400 text-[28px] group-hover:scale-110 transition-transform">track_changes</span>
+                <span class="text-xs font-semibold text-gray-300 text-center">Track Case</span>
+              </button>
+              <button class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-gradient-to-br from-green-500/10 to-green-600/5 border border-green-500/20 hover:border-green-400/40 transition-all group" id="view-reports-btn">
+                <span class="material-symbols-outlined text-green-400 text-[28px] group-hover:scale-110 transition-transform">folder_open</span>
+                <span class="text-xs font-semibold text-gray-300 text-center">My Reports</span>
+              </button>
+              <button class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-gradient-to-br from-purple-500/10 to-purple-600/5 border border-purple-500/20 hover:border-purple-400/40 transition-all group" id="crime-map-btn">
+                <span class="material-symbols-outlined text-purple-400 text-[28px] group-hover:scale-110 transition-transform">map</span>
+                <span class="text-xs font-semibold text-gray-300 text-center">Crime Map</span>
+              </button>
+              <button class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-gradient-to-br from-orange-500/10 to-orange-600/5 border border-orange-500/20 hover:border-orange-400/40 transition-all group" id="emergency-btn">
+                <span class="material-symbols-outlined text-orange-400 text-[28px] group-hover:scale-110 transition-transform">e911_emergency</span>
+                <span class="text-xs font-semibold text-gray-300 text-center">SOS Alert</span>
+              </button>
+              <a href="{% url 'profile_edit' %}" class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-gradient-to-br from-gray-500/10 to-gray-600/5 border border-gray-500/20 hover:border-gray-400/40 transition-all group" id="settings-link">
+                <span class="material-symbols-outlined text-gray-400 text-[28px] group-hover:scale-110 transition-transform">settings</span>
+                <span class="text-xs font-semibold text-gray-300 text-center">Settings</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="fade-up glass rounded-3xl p-6 flex-1">
+            <h3 class="font-display font-semibold text-white mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-brand-400 text-[20px]">history</span>
+              Recent Activity
+            </h3>
+            <div class="flex flex-col items-center justify-center py-12 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-surface-border flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-surface-muted text-[32px]">inbox</span>
+              </div>
+              <p class="font-semibold text-gray-400 mb-1">No activity yet</p>
+              <p class="text-sm text-surface-muted">Once you file a report, your activity will appear here.</p>
+              <button class="mt-4 px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-sm font-semibold transition-all" id="start-report-btn">
+                File Your First Report
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Info Row -->
+      <div class="fade-up glass rounded-3xl p-6">
+        <h3 class="font-display font-semibold text-white mb-5 flex items-center gap-2">
+          <span class="material-symbols-outlined text-brand-400 text-[20px]">info</span>
+          Account Details
+        </h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="space-y-1">
+            <p class="text-xs text-surface-muted font-medium uppercase tracking-wider">Member Since</p>
+            <p class="text-sm font-semibold text-white">{{ profile.created_at|date:"M d, Y" }}</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs text-surface-muted font-medium uppercase tracking-wider">Phone</p>
+            <p class="text-sm font-semibold text-white">{{ profile.phone_number|default:"Not set" }}</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs text-surface-muted font-medium uppercase tracking-wider">Role</p>
+            <p class="text-sm font-semibold text-white capitalize">{{ profile.get_role_display }}</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs text-surface-muted font-medium uppercase tracking-wider">Verification</p>
+            <p class="text-sm font-semibold {% if profile.is_verified %}text-green-400{% else %}text-yellow-400{% endif %}">
+              {% if profile.is_verified %}✓ Verified{% else %}⚠ Pending{% endif %}
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // Auto-dismiss messages
+    setTimeout(() => document.querySelectorAll('[data-msg]').forEach(el => el.remove()), 5000);
+  </script>
+</body>
+</html>
